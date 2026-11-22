@@ -7,7 +7,7 @@ Standard library only. No SDK, no `pip install`, Python 3.9+. Point it at any ba
 URL that speaks `/chat/completions`.
 
 ```bash
-git clone https://github.com/zc940911-gif/openai-compat-probe
+git clone https://github.com/zc940911-gif/-openai-compat-probe
 cd openai-compat-probe
 PROBE_MODEL=<model-id> PROBE_API_KEY=<key> ./probe.py all
 ```
@@ -53,7 +53,7 @@ body with a 502. Which one you got determines where you look next.
 Nothing to install. One file:
 
 ```bash
-curl -O https://raw.githubusercontent.com/zc940911-gif/openai-compat-probe/main/probe.py
+curl -O https://raw.githubusercontent.com/zc940911-gif/-openai-compat-probe/main/probe.py
 chmod +x probe.py
 ```
 
