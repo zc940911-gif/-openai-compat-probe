@@ -1,15 +1,62 @@
 # openai-compat-probe
 
-Measure what an OpenAI-compatible endpoint **actually does**, rather than what its
-docs say it does.
+Measure streaming, cache usage and error responses from an OpenAI-compatible
+chat endpoint using Python 3.9+ and the standard library.
 
-Standard library only. No SDK, no `pip install`, Python 3.9+. Point it at any base
-URL that speaks `/chat/completions`.
+## Try the offline example first
 
 ```bash
-git clone https://github.com/zc940911-gif/-openai-compat-probe
+git clone https://github.com/zc940911-gif/-openai-compat-probe.git openai-compat-probe
 cd openai-compat-probe
-PROBE_MODEL=<model-id> PROBE_API_KEY=<key> ./probe.py all
+python -m unittest discover -s tests
+python examples/estimate.py examples/usage.json --rates 0.25 0.006 1.45 --requests 1000
+```
+
+The tests use a local mock server. The [calculator](examples/estimate.py) reads
+a local file or standard input. Neither needs a key or calls a model provider.
+Use `python3` or `py -3` if that is how your system runs Python 3.
+
+The [sample usage](examples/usage.json) is synthetic. One response reports
+1,000 input tokens, including 800 cached tokens, and 200 output tokens.
+Supply the rates as **USD per million** in this order — uncached input,
+cached input, output. Use prices for the endpoint and time of the request.
+
+| Component | Tokens per request | Rate | Cost in millionths of a dollar |
+| --- | ---: | ---: | ---: |
+| Uncached input | 200 | 0.25 | 50 |
+| Cached input | 800 | 0.006 | 4.8 |
+| Output | 200 | 1.45 | 290 |
+
+The sum is 344.8 microdollars. Rounding up once per request makes **$0.000345**
+per request and **$0.345000** for 1,000 identical requests. Rounding the whole
+batch instead would give $0.344800. Providers can use different rounding rules.
+
+To check an existing probe report, pass its filename in place of
+`examples/usage.json`. The script reads `stream.usage`, `usage` or a usage
+object by itself. It treats `prompt_cache_hit_tokens` and
+`prompt_tokens_details.cached_tokens` as aliases. If counters conflict, it
+stops. With missing cache data, use `--assume-uncached` only to price a
+cold-cache scenario. Keep real reports private. They can contain model output.
+
+**Project disclosure.** The maintainer also operates Modelry, an independent
+API provider. The example uses a snapshot of Modelry’s off-peak
+`deepseek-chat` rates on 2026-12-19. Check the
+[interactive cost calculator](https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=github&utm_medium=referral&utm_campaign=compat_probe#calc-model=deepseek-chat&input=1000&cached=800&output=200&calls=1000&peakCalls=0)
+for current rates or the [first request guide](https://tokenaimodels.com/start?utm_source=github&utm_medium=referral&utm_campaign=compat_probe)
+for setup. You can run the probe against other compatible services.
+
+## Running a live check
+
+Live probes make real requests and can consume credit. Set `PROBE_BASE_URL`,
+`PROBE_API_KEY` and `PROBE_MODEL` together for the **same service**. Load
+the key from a secret manager or a protected environment. Check the destination
+before sending any key. For example, in Bash with the key already loaded,
+
+```bash
+: "${PROBE_BASE_URL:?Set the endpoint including /v1}"
+: "${PROBE_API_KEY:?Load the key for that endpoint}"
+: "${PROBE_MODEL:?Set the request model}"
+python probe.py stream --max-tokens 20
 ```
 
 Four questions, in the order they are usually guessed wrong:
@@ -39,8 +86,7 @@ names — `prompt_cache_hit_tokens` (DeepSeek) and `prompt_tokens_details.cached
 (OpenAI). A client that reads only one sees `0` against a provider that uses the other,
 and that mismatch has nothing to do with whether the cache hit. And cached tokens are a
 **subset** of `prompt_tokens`, not an addition: `prompt_tokens = uncached + cached`.
-Adding them over-reports cost by exactly the hit ratio, so the better the cache performs,
-the wronger the number gets.
+Counting cached tokens on top of the prompt total inflates the input count and can distort a cost estimate.
 
 **3. "The error is unreadable."** A gateway, a reverse proxy, and a CDN fail in visibly
 different shapes — a JSON envelope with an `x-request-id`, an nginx HTML page, or an empty
@@ -57,8 +103,7 @@ curl -O https://raw.githubusercontent.com/zc940911-gif/-openai-compat-probe/main
 chmod +x probe.py
 ```
 
-Configuration is read from the environment so a key never lands in a shell history that
-gets committed:
+Use environment variables for the endpoint, model and credentials.
 
 | variable | meaning |
 |---|---|
@@ -76,7 +121,7 @@ per vendor, and guessing it silently produces a 404 that looks like an auth prob
 ### `stream` — is it really streaming?
 
 ```bash
-PROBE_MODEL=deepseek-chat PROBE_API_KEY=sk-... ./probe.py stream
+python probe.py stream
 ```
 
 ```
@@ -125,7 +170,7 @@ present, resolves `cached` across both, and checks the arithmetic:
 ### `cache` — same prefix, three times
 
 ```bash
-PROBE_MODEL=deepseek-chat PROBE_API_KEY=sk-... ./probe.py cache --doc contract.txt
+python probe.py cache --doc contract.txt
 ```
 
 Builds one stable prefix (`system` + document) and asks three different questions against
@@ -182,13 +227,13 @@ Exit codes: `0` all requested checks completed, `1` a check failed, `2` usage er
 for a pre-deploy smoke test:
 
 ```bash
-PROBE_MODEL=deepseek-chat PROBE_API_KEY=$KEY ./probe.py stream --json \
+python probe.py stream --json \
   | jq -e '.stream.verdict | startswith("streaming")'
 ```
 
 ---
 
-## What this does not do
+## Scope of probe.py
 
 - **No performance benchmarking.** It measures shape, not throughput, and one call is not
   a distribution.

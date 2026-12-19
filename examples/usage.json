@@ -1,0 +1,9 @@
+{
+  "usage": {
+    "prompt_tokens": 1000,
+    "prompt_cache_hit_tokens": 800,
+    "prompt_cache_miss_tokens": 200,
+    "completion_tokens": 200,
+    "total_tokens": 1200
+  }
+}
