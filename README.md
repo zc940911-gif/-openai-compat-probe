@@ -45,6 +45,37 @@ API provider. The example uses a snapshot of Modelry’s off-peak
 for current rates or the [first request guide](https://tokenaimodels.com/start?utm_source=github&utm_medium=referral&utm_campaign=compat_probe)
 for setup. You can run the probe against other compatible services.
 
+## Reproduce the cost examples
+
+Run `python examples/replay.py` from the repository root. The script checks
+six cases and prints twelve totals using a [local JSON snapshot](examples/modelry-usage.json)
+from Modelry, reviewed on 2026-12-26 UTC. It uses the same estimator as the
+example above. No API key, account, HTTP request or installation is needed.
+
+| Example | Calls | All off-peak (USD) | All peak (USD) |
+| --- | ---: | ---: | ---: |
+| Chat Lite | 1,000 | 0.37 | 0.74 |
+| Chat | 1,000 | 0.54 | 1.08 |
+| Reasoner | 1,000 | 2.05 | 4.10 |
+| Reasoner, length limit | 1 | 0.000174 | 0.000348 |
+| Reasoner, normal stop | 1 | 0.000222 | 0.000443 |
+| Chat, partial cache hit | 1 | 0.000042 | 0.000083 |
+
+The first three rows hold usage fixed at 1,000 uncached input tokens and 200
+output tokens per request. The [comparison](https://tokenaimodels.com/blog/deepseek-chat-vs-deepseek-reasoner?utm_source=github&utm_medium=referral&utm_campaign=compat_probe)
+explains how reasoning tokens can change actual costs. The two Reasoner rows
+price individual observations with 89 input tokens and 16 or 26 output tokens.
+A length limit can leave the visible answer empty. The final row prices 409
+input tokens, including 256 cache hits, and one output token.
+
+The estimator adds the three token charges and rounds up once per request
+to a whole microdollar. These examples exclude tax, discounts and temporary
+credit holds. Results do not measure model quality, latency or reliability.
+To check a newer file, save the [published JSON](https://tokenaimodels.com/usage-examples.json)
+locally and run `python examples/replay.py path/to/usage-examples.json`.
+A mismatch exits with status 1. This checks arithmetic and consistency
+within the file. Check the rate date and source separately.
+
 ## Running a live check
 
 Live probes make real requests and can consume credit. Set `PROBE_BASE_URL`,

@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "source": "https://tokenaimodels.com",
+  "examples_reviewed_utc": "2026-12-26",
+  "method": "Multiply uncached, cached and output tokens by the respective rates. Sum before rounding each request up to the next whole microdollar. Multiply by calls. Output includes any reasoning tokens.",
+  "scope": "Examples at Modelry list rates. No discounts, tax or credit holds. Model availability, output length and cache hits may vary. These examples do not measure speed or quality.",
+  "live_rates": "https://tokenaimodels.com/pricing.json",
+  "peak_utc": {
+    "weekdays": "Mon-Fri",
+    "hour_ranges_start_inclusive_end_exclusive": [
+      [
+        1,
+        4
+      ],
+      [
+        6,
+        10
+      ]
+    ]
+  },
+  "micro_usd_per_million_tokens": [
+    {
+      "model": "deepseek-chat-lite",
+      "off_peak": {
+        "in": 200000,
+        "cached": 6000,
+        "out": 850000
+      },
+      "peak": {
+        "in": 400000,
+        "cached": 12000,
+        "out": 1700000
+      }
+    },
+    {
+      "model": "deepseek-chat",
+      "off_peak": {
+        "in": 250000,
+        "cached": 6000,
+        "out": 1450000
+      },
+      "peak": {
+        "in": 500000,
+        "cached": 12000,
+        "out": 2900000
+      }
+    },
+    {
+      "model": "deepseek-reasoner",
+      "off_peak": {
+        "in": 1100000,
+        "cached": 44000,
+        "out": 4750000
+      },
+      "peak": {
+        "in": 2200000,
+        "cached": 88000,
+        "out": 9500000
+      }
+    }
+  ],
+  "same_workload": {
+    "kind": "illustrative",
+    "reference": "https://tokenaimodels.com/blog/deepseek-chat-vs-deepseek-reasoner",
+    "rows": [
+      {
+        "model": "deepseek-chat-lite",
+        "calls": 1000,
+        "tokens_per_request": {
+          "prompt_tokens": 1000,
+          "cached_tokens": 0,
+          "uncached_tokens": 1000,
+          "completion_tokens": 200
+        },
+        "totals_usd": {
+          "all_off_peak": 0.37,
+          "all_peak": 0.74
+        },
+        "calculator": "https://tokenaimodels.com/pricing#calc-model=deepseek-chat-lite&input=1000&cached=0&output=200&calls=1000&peakCalls=0"
+      },
+      {
+        "model": "deepseek-chat",
+        "calls": 1000,
+        "tokens_per_request": {
+          "prompt_tokens": 1000,
+          "cached_tokens": 0,
+          "uncached_tokens": 1000,
+          "completion_tokens": 200
+        },
+        "totals_usd": {
+          "all_off_peak": 0.54,
+          "all_peak": 1.08
+        },
+        "calculator": "https://tokenaimodels.com/pricing#calc-model=deepseek-chat&input=1000&cached=0&output=200&calls=1000&peakCalls=0"
+      },
+      {
+        "model": "deepseek-reasoner",
+        "calls": 1000,
+        "tokens_per_request": {
+          "prompt_tokens": 1000,
+          "cached_tokens": 0,
+          "uncached_tokens": 1000,
+          "completion_tokens": 200
+        },
+        "totals_usd": {
+          "all_off_peak": 2.05,
+          "all_peak": 4.1
+        },
+        "calculator": "https://tokenaimodels.com/pricing#calc-model=deepseek-reasoner&input=1000&cached=0&output=200&calls=1000&peakCalls=0"
+      }
+    ]
+  },
+  "completed_or_truncated": {
+    "kind": "three individual observations",
+    "reference": "https://tokenaimodels.com/blog/a-reasoning-model-that-returns-empty-content-three-causes-three-fixes",
+    "reproduction": "https://tokenaimodels.com/docs/quickstart#reasoner",
+    "observations": [
+      {
+        "model": "deepseek-chat-lite",
+        "max_tokens": 16,
+        "finish_reason": "stop",
+        "content": "PONG",
+        "completion_tokens": 2
+      },
+      {
+        "model": "deepseek-reasoner",
+        "max_tokens": 16,
+        "finish_reason": "length",
+        "content": "",
+        "completion_tokens": 16
+      },
+      {
+        "model": "deepseek-reasoner",
+        "max_tokens": 200,
+        "finish_reason": "stop",
+        "content": "PONG",
+        "completion_tokens": 26
+      }
+    ],
+    "reasoner_costs": [
+      {
+        "finish_reason": "length",
+        "model": "deepseek-reasoner",
+        "calls": 1,
+        "tokens_per_request": {
+          "prompt_tokens": 89,
+          "cached_tokens": 0,
+          "uncached_tokens": 89,
+          "completion_tokens": 16
+        },
+        "totals_usd": {
+          "all_off_peak": 0.000174,
+          "all_peak": 0.000348
+        },
+        "calculator": "https://tokenaimodels.com/pricing#calc-model=deepseek-reasoner&input=89&cached=0&output=16&calls=1&peakCalls=0"
+      },
+      {
+        "finish_reason": "stop",
+        "model": "deepseek-reasoner",
+        "calls": 1,
+        "tokens_per_request": {
+          "prompt_tokens": 89,
+          "cached_tokens": 0,
+          "uncached_tokens": 89,
+          "completion_tokens": 26
+        },
+        "totals_usd": {
+          "all_off_peak": 0.000222,
+          "all_peak": 0.000443
+        },
+        "calculator": "https://tokenaimodels.com/pricing#calc-model=deepseek-reasoner&input=89&cached=0&output=26&calls=1&peakCalls=0"
+      }
+    ]
+  },
+  "cache": {
+    "kind": "worked example",
+    "reference": "https://tokenaimodels.com/blog/deepseek-api-pricing-reconciled-against-the-ledger",
+    "model": "deepseek-chat",
+    "calls": 1,
+    "tokens_per_request": {
+      "prompt_tokens": 409,
+      "cached_tokens": 256,
+      "uncached_tokens": 153,
+      "completion_tokens": 1
+    },
+    "totals_usd": {
+      "all_off_peak": 0.000042,
+      "all_peak": 0.000083
+    },
+    "calculator": "https://tokenaimodels.com/pricing#calc-model=deepseek-chat&input=409&cached=256&output=1&calls=1&peakCalls=0"
+  }
+}
