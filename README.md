@@ -76,6 +76,15 @@ locally and run `python examples/replay.py path/to/usage-examples.json`.
 A mismatch exits with status 1. This checks arithmetic and consistency
 within the file. Check the rate date and source separately.
 
+### Optional Postman example
+
+The [Modelry starter](examples/modelry-starter/README.md) includes two catalog
+checks, an offline cost planner and a separate chat request. The catalog
+checks do not run inference. The optional chat request spends account credit.
+Download the HTML file and open it locally to compare your token counts.
+The example is provided by the operator of Modelry. It is separate from
+`probe.py` and does not change which endpoint the probe uses.
+
 ## Running a live check
 
 Live probes make real requests and can consume credit. Set `PROBE_BASE_URL`,

@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "Modelry 01 | Catalog checks · no inference",
+    "description": "Provided by Modelry, the operator of tokenaimodels.com. Use synthetic prompts only. Check availability and eligibility before connecting. [Quickstart](https://tokenaimodels.com/docs/quickstart?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call) · [Account](https://tokenaimodels.com/signup?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call) · [Pricing](https://tokenaimodels.com/pricing?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call).\n\nSend the public GET first. Skip the second GET until you have a key. Neither sends chat messages. In the Postman desktop app, add modelry-key to your Local Vault. Allow only api.tokenaimodels.com. Keep the value out of collections, shared variables and screenshots. If the vault reference is unresolved, stop.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "01 · Public model catalog · no key",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://api.tokenaimodels.com/v1/models",
+          "protocol": "https",
+          "host": [
+            "api",
+            "tokenaimodels",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "models"
+          ]
+        },
+        "description": "Send once. Look for data[].id, context_length, max_output_tokens and pricing. A listing alone does not confirm key access, available funds or capacity."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "response": []
+    },
+    {
+      "name": "02 · Check the scope of your key · optional",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{vault:modelry-key}}",
+            "type": "text",
+            "description": "Use only the local Postman Vault. Restrict modelry-key to api.tokenaimodels.com."
+          }
+        ],
+        "url": {
+          "raw": "https://api.tokenaimodels.com/v1/models",
+          "protocol": "https",
+          "host": [
+            "api",
+            "tokenaimodels",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "models"
+          ]
+        },
+        "description": "In the Postman desktop app, add modelry-key to your Local Vault. Allow only api.tokenaimodels.com. Keep the value out of collections, shared variables and screenshots. If the vault reference is unresolved, stop. Compare the returned data[].id with the public results. A missing model can reflect key scope or required opt-ins. No text is generated."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true
+      },
+      "response": []
+    }
+  ]
+}

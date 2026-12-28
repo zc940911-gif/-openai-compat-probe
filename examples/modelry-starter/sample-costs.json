@@ -1,0 +1,216 @@
+{
+  "asOf": "2026-12-27",
+  "source": "https://tokenaimodels.com/pricing.json",
+  "units": "USD per million tokens. Example totals and single-request costs are in millionths of $1.",
+  "rates": {
+    "deepseek-chat": {
+      "offpeak": {
+        "input": 0.25,
+        "cached_input": 0.006,
+        "output": 1.45
+      },
+      "peak": {
+        "input": 0.5,
+        "cached_input": 0.012,
+        "output": 2.9
+      },
+      "peak_hours_utc": [
+        "01:00-04:00",
+        "06:00-10:00"
+      ],
+      "peak_days": "Mon-Fri"
+    },
+    "deepseek-chat-lite": {
+      "offpeak": {
+        "input": 0.2,
+        "cached_input": 0.006,
+        "output": 0.85
+      },
+      "peak": {
+        "input": 0.4,
+        "cached_input": 0.012,
+        "output": 1.7
+      },
+      "peak_hours_utc": [
+        "01:00-04:00",
+        "06:00-10:00"
+      ],
+      "peak_days": "Mon-Fri"
+    },
+    "deepseek-reasoner": {
+      "offpeak": {
+        "input": 1.1,
+        "cached_input": 0.044,
+        "output": 4.75
+      },
+      "peak": {
+        "input": 2.2,
+        "cached_input": 0.088,
+        "output": 9.5
+      },
+      "peak_hours_utc": [
+        "01:00-04:00",
+        "06:00-10:00"
+      ],
+      "peak_days": "Mon-Fri"
+    }
+  },
+  "examples": [
+    {
+      "task": "Short responses",
+      "model": "deepseek-chat-lite",
+      "input": 1000,
+      "cached": 0,
+      "output": 200,
+      "calls": 1000,
+      "peakCalls": 0,
+      "offMicro": 370,
+      "peakMicro": 740,
+      "mixedMicro": 370000,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-chat-lite&input=1000&cached=0&output=200&calls=1000&peakCalls=0"
+    },
+    {
+      "task": "Short responses",
+      "model": "deepseek-chat",
+      "input": 1000,
+      "cached": 0,
+      "output": 200,
+      "calls": 1000,
+      "peakCalls": 0,
+      "offMicro": 540,
+      "peakMicro": 1080,
+      "mixedMicro": 540000,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-chat&input=1000&cached=0&output=200&calls=1000&peakCalls=0"
+    },
+    {
+      "task": "Short responses",
+      "model": "deepseek-reasoner",
+      "input": 1000,
+      "cached": 0,
+      "output": 200,
+      "calls": 1000,
+      "peakCalls": 0,
+      "offMicro": 2050,
+      "peakMicro": 4100,
+      "mixedMicro": 2050000,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-reasoner&input=1000&cached=0&output=200&calls=1000&peakCalls=0"
+    },
+    {
+      "task": "Repeated context",
+      "model": "deepseek-chat-lite",
+      "input": 1000,
+      "cached": 800,
+      "output": 200,
+      "calls": 1000,
+      "peakCalls": 0,
+      "offMicro": 215,
+      "peakMicro": 430,
+      "mixedMicro": 215000,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-chat-lite&input=1000&cached=800&output=200&calls=1000&peakCalls=0"
+    },
+    {
+      "task": "Repeated context",
+      "model": "deepseek-chat",
+      "input": 1000,
+      "cached": 800,
+      "output": 200,
+      "calls": 1000,
+      "peakCalls": 0,
+      "offMicro": 345,
+      "peakMicro": 690,
+      "mixedMicro": 345000,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-chat&input=1000&cached=800&output=200&calls=1000&peakCalls=0"
+    },
+    {
+      "task": "Repeated context",
+      "model": "deepseek-reasoner",
+      "input": 1000,
+      "cached": 800,
+      "output": 200,
+      "calls": 1000,
+      "peakCalls": 0,
+      "offMicro": 1206,
+      "peakMicro": 2411,
+      "mixedMicro": 1206000,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-reasoner&input=1000&cached=800&output=200&calls=1000&peakCalls=0"
+    },
+    {
+      "task": "Support triage",
+      "model": "deepseek-chat-lite",
+      "input": 1600,
+      "cached": 800,
+      "output": 90,
+      "calls": 10000,
+      "peakCalls": 2500,
+      "offMicro": 242,
+      "peakMicro": 483,
+      "mixedMicro": 3022500,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-chat-lite&input=1600&cached=800&output=90&calls=10000&peakCalls=2500"
+    },
+    {
+      "task": "Support triage",
+      "model": "deepseek-chat",
+      "input": 1600,
+      "cached": 800,
+      "output": 90,
+      "calls": 10000,
+      "peakCalls": 2500,
+      "offMicro": 336,
+      "peakMicro": 671,
+      "mixedMicro": 4197500,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-chat&input=1600&cached=800&output=90&calls=10000&peakCalls=2500"
+    },
+    {
+      "task": "Support triage",
+      "model": "deepseek-reasoner",
+      "input": 1600,
+      "cached": 800,
+      "output": 90,
+      "calls": 10000,
+      "peakCalls": 2500,
+      "offMicro": 1343,
+      "peakMicro": 2686,
+      "mixedMicro": 16787500,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-reasoner&input=1600&cached=800&output=90&calls=10000&peakCalls=2500"
+    },
+    {
+      "task": "Longer notes",
+      "model": "deepseek-chat-lite",
+      "input": 12000,
+      "cached": 0,
+      "output": 600,
+      "calls": 500,
+      "peakCalls": 140,
+      "offMicro": 2910,
+      "peakMicro": 5820,
+      "mixedMicro": 1862400,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-chat-lite&input=12000&cached=0&output=600&calls=500&peakCalls=140"
+    },
+    {
+      "task": "Longer notes",
+      "model": "deepseek-chat",
+      "input": 12000,
+      "cached": 0,
+      "output": 600,
+      "calls": 500,
+      "peakCalls": 140,
+      "offMicro": 3870,
+      "peakMicro": 7740,
+      "mixedMicro": 2476800,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-chat&input=12000&cached=0&output=600&calls=500&peakCalls=140"
+    },
+    {
+      "task": "Longer notes",
+      "model": "deepseek-reasoner",
+      "input": 12000,
+      "cached": 0,
+      "output": 600,
+      "calls": 500,
+      "peakCalls": 140,
+      "offMicro": 16050,
+      "peakMicro": 32100,
+      "mixedMicro": 10272000,
+      "check": "https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&utm_medium=example&utm_campaign=first_call#calc-model=deepseek-reasoner&input=12000&cached=0&output=600&calls=500&peakCalls=140"
+    }
+  ]
+}

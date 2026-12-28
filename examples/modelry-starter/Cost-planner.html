@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-/NWon8pSpCl9CpFK7okPHhxX2RBmbqhMYWflWtGeuZ4='">
+<title>What will my API workload cost? · Modelry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#192b32;font-family:system-ui,-apple-system,'Microsoft YaHei UI',sans-serif;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}main{max-width:1150px;margin:auto;padding:26px 34px 44px}header,nav,.row,.cta{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #d6ddd9;padding-bottom:17px}header strong{font-size:21px;letter-spacing:-.65px}.mark{color:#06745b;margin-right:6px}button,input,select{font:inherit}button,.action{cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #c6d3cd;color:#23403e;background:#fff;border-radius:9px;padding:9px 14px;line-height:1.5}button[aria-pressed=true],button:hover,.action{background:#184839;color:#fff;border-color:#184839}.action:hover{color:#caffde}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dc892e;outline-offset:3px}a{color:#13624f;text-underline-offset:3px}p{margin:6px 0 13px}h1{margin:27px 0 10px;font-size:clamp(28px,4vw,44px);line-height:1.14;letter-spacing:-.04em;max-width:920px}h2{font-size:20px;line-height:1.3;margin:0 0 16px;letter-spacing:-.025em}h3{font-size:16px;margin:0 0 5px}.sub{color:#4c6666;font-size:14px;max-width:800px}.small,footer{font-size:13px;color:#536b6d}.pill{font-size:12px;color:#1d644e;font-weight:650;letter-spacing:.03em}.presets{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 15px}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}.pane{border-radius:18px;padding:23px 25px;border:1px solid #d8e1db;background:white;min-width:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px 16px}.fields label{font-weight:600;font-size:14px;min-width:0;display:block}.fields span{display:block}.fields select,.fields input{width:100%;min-width:0;max-width:100%;display:block;margin-top:5px;border:1px solid #bacdc6;border-radius:7px;color:#18342d;background:#fcfdfa;font-size:16px;padding:10px 11px;line-height:1.5;font-weight:500;height:46px}.fields input[aria-invalid=true]{background:#fff3ea;border-color:#ac4416}.pane>p:last-child{margin-bottom:0}.fields+p{margin-top:18px}.quote{background:#16362f;color:#f0faf4;border:0;display:flex;flex-direction:column}.quote .small{color:#b9d5c9}.quote h2{color:#d2eade;font-size:15px;letter-spacing:0;margin:0}.amt{font-size:clamp(23px,4vw,45px);font-weight:650;color:#ccf69b;line-height:1.25;letter-spacing:-.025em;margin:9px 0 4px;overflow-wrap:anywhere}.compare{margin:14px 0 12px;display:grid;gap:13px}.priceHead{display:flex;gap:8px;justify-content:space-between;align-items:baseline;font-size:14px;flex-wrap:wrap}.priceHead b{font-weight:600}.band{width:100%;height:6px;border-radius:4px;background:#33584f;margin-top:6px}.band i{display:block;background:#79bdac;height:100%;border-radius:4px}.chosen i{background:#ccf69b}.chosen .priceHead{color:#ccf69b;font-weight:600}.quote .cta{border-top:1px solid #426058;margin-top:auto;padding-top:16px}.quote a{color:#e7f8ee}.quote a.action{background:#c8f599;border-color:#c8f599;color:#15382f;padding:11px 16px}.quote a.action:hover{background:#e2ffbf}.block{margin-top:16px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.steps p{font-size:14px;color:#435856;margin:0}.stepno{font-size:12px;color:#126354;text-transform:uppercase;font-weight:700;letter-spacing:.07em;margin-bottom:6px}.notice{padding:14px;color:#fee8ab;background:#2c4b41;border-radius:8px;margin:10px 0 20px}footer{margin-top:19px}details{padding:17px 0 0;margin:18px 0 0;border-top:1px solid #d6e2db}summary{cursor:pointer;font-weight:650}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{padding:8px 10px 8px 0;text-align:right;border-bottom:1px solid #e1e7e0}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto;max-width:100%}code{overflow-wrap:anywhere;font-size:.93em}nav a{font-size:14px}small{font-size:13px}#eq{margin-bottom:7px}.muted{opacity:.9}a[aria-disabled=true]{display:none}#reset{font-size:13px;padding:6px 11px}.note{margin-top:16px}@media(max-width:930px){main{padding:22px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:15px}.pane{padding:20px}.amt{font-size:36px}}@media(max-width:590px){main{padding:15px}header{align-items:flex-start;gap:8px}.pill{font-size:11px}.fields{gap:13px 10px}.pane{padding:17px 15px}nav{gap:12px;justify-content:start}h1{margin-top:20px}.presets{gap:7px;margin-top:15px}.presets button{font-size:13px;padding:8px 10px}.fields label{font-size:13px}.fields select,.fields input{padding:8px 7px}.priceHead{font-size:13px}.fields label:first-child{grid-column:1/-1}.fields label:last-child{grid-column:1/-1}.quote .cta{gap:15px}.amt{font-size:clamp(21px,7vw,34px)}.small{font-size:13px}.steps p{font-size:14px}.row{gap:5px}}@media(max-width:365px){.fields{grid-template-columns:1fr}main{padding:11px}.pane{padding:15px 13px}.priceHead{font-size:12px}.presets{display:grid;grid-template-columns:1fr 1fr}.presets button{padding:7px}.quote .cta{align-items:flex-start;flex-direction:column}.amt{font-size:23px}}@media print{body{background:white}main{padding:0}.presets,nav,#reset,.cta{display:none}.quote,.quote *{color:#172923!important;background:white}section{break-inside:avoid}}
+.mobile-total{display:none}@media(max-width:930px){.mobile-total{display:flex;flex-wrap:wrap;background:#e1efdf;border:1px solid #b7cfbb;border-radius:11px;margin-bottom:12px;justify-content:space-between;align-items:center;gap:7px;padding:10px 13px}.mobile-total strong{color:#123c2c;font-size:18px;overflow-wrap:anywhere}.mobile-total a{font-size:14px;font-weight:600}.mobile-total small{color:#394f42}.mobile-total div{display:flex;flex-wrap:wrap;gap:7px;align-items:baseline}}@media print{.mobile-total{display:none}}</style></head>
+<body><main>
+<header><div><strong><span class="mark" aria-hidden="true">◆</span>Modelry</strong>  <span class="pill" data-zh="本地试算 · 2026-12-27">Offline estimate · 27 Dec 2026</span></div>
+<nav><a href="https://tokenaimodels.com/docs/quickstart?utm_source=modelry_starter&amp;utm_medium=example&amp;utm_campaign=first_call" data-zh="快速开始">Quickstart</a><a href="https://tokenaimodels.com/pricing?utm_source=modelry_starter&amp;utm_medium=example&amp;utm_campaign=first_call" data-zh="实时费率">Live pricing</a><button id="language" type="button">简体中文</button></nav></header>
+<h1 data-zh="这批 API 请求预计花多少钱？">What will this batch of API requests cost?</h1>
+<p class="sub" data-zh="按同一组用量比较三种公开型号。只需填写数量，无须粘贴提示词或密钥。点击外部链接前，所有计算都在本机完成。">Compare three model IDs on identical token counts. Enter numbers only. Calculations stay on your device. No prompts or API keys are needed.</p>
+<noscript>Enable JavaScript locally to calculate. You can also read sample-costs.json. / 需要本地 JavaScript 试算，也可以直接读算例文件。</noscript>
+<div class="presets" role="group" aria-label="Example workloads">
+<button type="button" data-choice="0" data-zh="简短答复">Short responses</button><button type="button" data-choice="1" data-zh="重复上下文">Repeated context</button><button type="button" data-choice="2" data-zh="客服分类">Support triage</button><button type="button" data-choice="3" data-zh="长文笔记">Longer notes</button></div>
+<div class="mobile-total"><div><small data-zh="预计消费">Batch estimate</small><strong id="mobileAmount">—</strong></div><a href="#result" data-zh="查看对比 ↓">Compare ↓</a></div>
+<div class="grid">
+<section class="pane"><div class="row"><h2 data-zh="单次请求与调用量">Your workload</h2><button id="reset" type="button" data-zh="重置">Reset</button></div>
+<div class="fields">
+<label><span data-zh="型号">Model ID</span><select id="model"><option>deepseek-chat-lite</option><option>deepseek-chat</option><option>deepseek-reasoner</option></select></label>
+<label><span data-zh="每次总输入">Input tokens per call</span><input type="text" inputmode="numeric" maxlength="12" id="input" value="1000"></label>
+<label><span data-zh="其中缓存命中">Cached input per call</span><input type="text" inputmode="numeric" maxlength="12" id="cached" value="0"></label>
+<label><span data-zh="每次计费输出">Billed output per call</span><input type="text" inputmode="numeric" maxlength="12" id="output" value="200"></label>
+<label><span data-zh="调用总次数">Total calls</span><input type="text" inputmode="numeric" maxlength="12" id="calls" value="1000"></label>
+<label><span data-zh="其中峰时次数">Peak calls in batch</span><input type="text" inputmode="numeric" maxlength="12" id="peakCalls" value="0"></label></div>
+<p class="small" data-zh="缓存命中数已计入输入，输出含计费推理 Token。峰时为 UTC 周一至周五 01:00–04:00 和 06:00–10:00，结束时刻不计入。">Input includes cached tokens. Count any billed reasoning in output. Peak periods are Monday–Friday, 01:00–04:00 and 06:00–10:00 UTC, excluding the end times.</p></section>
+<section class="pane quote" id="result" tabindex="-1"><h2 data-zh="预计消费 · 美元">Estimated spend · USD</h2><div id="sum" class="amt" aria-live="polite">—</div><div id="equiv" class="small"></div><div id="warning" class="notice" role="alert" hidden></div><div id="compare" class="compare"></div>
+<p class="small" id="eq"></p><div class="cta"><a id="getapi" class="action" href="https://tokenaimodels.com/signup?utm_source=modelry_starter&amp;utm_medium=example&amp;utm_campaign=first_call" data-zh="注册并创建 API 密钥 ↗">Get an API key ↗</a><a id="check" href="https://tokenaimodels.com/deepseek-api-cost-calculator?utm_source=modelry_starter&amp;utm_medium=example&amp;utm_campaign=first_call" data-zh="去官网核对估算 ↗">Check on the website ↗</a></div></section></div>
+<section class="pane block"><h2 data-zh="从查询型号到第一笔请求">From a catalog check to one request</h2>
+<div class="steps">
+<div><div class="stepno" data-zh="01 · 无须密钥">01 · No key</div><h3 data-zh="先看可用型号">Check public IDs</h3><p data-zh="在 Postman 中导入 01 集合，只点第一个 GET。也可以在浏览器直接查看公开列表。">Import collection 01 into Postman. Send the first GET only, or open the catalog in your browser.</p><a href="https://api.tokenaimodels.com/v1/models" data-zh="公开模型列表">Public model list</a></div>
+<div><div class="stepno" data-zh="02 · 只读">02 · Read only</div><h3 data-zh="核对密钥权限">Check your key</h3><p data-zh="验邮后创建密钥。在本地 Postman Vault 添加 modelry-key，仅允许 api.tokenaimodels.com。手动执行第二个 GET。">Verify your email and create a key. Add modelry-key to your Local Vault, restricted to api.tokenaimodels.com. Send the second GET.</p><a href="https://tokenaimodels.com/dashboard/keys" data-zh="管理密钥">Manage keys</a></div>
+<div><div class="stepno" data-zh="03 · 可选，会消费">03 · Optional, uses credit</div><h3 data-zh="只发一次并检查用量">Send once, review usage</h3><p data-zh="确认有 Chat Lite 权限后，再决定是否导入 02 集合。它仅测试 Lite，输出上限 32。中断后重试前先查用量。">Import collection 02 only if you want to test Chat Lite and your key lists it. It always uses Lite, capped at 32 output tokens. Check usage before retrying.</p><a href="https://tokenaimodels.com/dashboard/usage" data-zh="查看用量">Review usage</a></div></div>
+<details><summary data-zh="计算方法、费率快照与限制">Calculation, rate snapshot and limits</summary>
+<p data-zh="每次把未缓存输入、缓存命中和输出三项相加，向上取整至百万分之一美元，再按时段分别乘以次数。不同型号的实际输出可能差异很大。">Add uncached input, cached input and output cost, then round up once per request to the nearest millionth of a dollar. Multiply separately for each window. Actual output length can differ by model.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th data-zh="美元 / 百万 Token">USD / 1M tokens</th><th data-zh="时段">Window</th><th data-zh="未缓存">Uncached</th><th data-zh="缓存">Cached</th><th data-zh="输出">Output</th></tr></thead><tbody id="rates"></tbody></table></div>
+<p data-zh="按 2026-12-27 站点报价估算。实际用量、价格变化和预扣会影响可用次数，充值税费另计。先确认所在地区可用和密钥限额。">Uses a rate snapshot from 27 Dec 2026. Usage, price changes and temporary reservations affect usable calls. Applicable checkout taxes are separate. Check service eligibility and key limits.</p>
+<a href="https://tokenaimodels.com/pricing.json" data-zh="实时价格数据">Current rates as JSON</a></details></section>
+<footer><p data-zh="Modelry 提供本示例并运营 tokenaimodels.com。注册时带入所选型号，按需充值。充值不会解除密钥限额。官网核对链接在网址片段中保留型号及数量，点击时才打开网站。">Modelry provides this example and operates tokenaimodels.com. The signup link carries your model choice. Add funds only when needed. A top-up does not change a key’s limit. The website comparison link carries the model ID and counts in its URL fragment.</p><a href="https://tokenaimodels.com/deepseek-api-top-up?utm_source=modelry_starter&amp;utm_medium=example&amp;utm_campaign=first_call" data-zh="了解充值和预扣">How top-ups and reservations work</a>　<a href="https://tokenaimodels.com/legal/terms" data-zh="服务条款">Terms</a></footer></main>
+<script>'use strict';
+(()=>{
+const R={"deepseek-chat-lite":{"offpeak":[200000,6000,850000],"peak":[400000,12000,1700000]},"deepseek-chat":{"offpeak":[250000,6000,1450000],"peak":[500000,12000,2900000]},"deepseek-reasoner":{"offpeak":[1100000,44000,4750000],"peak":[2200000,88000,9500000]}}, models=Object.keys(R), presets=[[1000,0,200,1000,0],[1000,800,200,1000,0],[1600,800,90,10000,2500],[12000,0,600,500,140]], fields=['input','cached','output','calls','peakCalls'];
+const $=id=>document.getElementById(id), all=x=>Array.from(document.querySelectorAll(x));
+const link=$('check').href,signup=$('getapi').href;
+let zh=false;
+const l=(a,b)=>zh?b:a;
+const text=(el,s)=>{el.textContent=s;return el;};
+const tags=all('[data-zh]').map(e=>[e,e.textContent]);
+const money=micros=>'$'+(micros/1000000n).toString()+'.'+(micros%1000000n).toString().padStart(6,'0');
+function calc(m,t,x){
+ const r=R[m][t];
+ const amount=BigInt(x.input-x.cached)*BigInt(r[0])+BigInt(x.cached)*BigInt(r[1])+BigInt(x.output)*BigInt(r[2]);
+ return (amount+999999n)/1000000n;
+}
+function setRateTable(){
+ const body=$('rates');body.replaceChildren();
+ for(const m of models)for(const t of ['offpeak','peak']){
+  const tr=body.insertRow(),label=t==='peak'?l('Peak','峰时'):l('Off-peak','非峰时');
+  for(const val of [m,label,...R[m][t].map(v=>'$'+(v/1e6))])text(tr.insertCell(),val);
+ }
+}
+function fail(id,en,cn){
+ text($('sum'),'—');text($('mobileAmount'),'—');$('getapi').href=signup;text($('equiv'),'');text($('eq'),'');$('compare').replaceChildren();$('warning').hidden=false;
+ text($('warning'),l(en,cn));$(id).setAttribute('aria-invalid','true');$('check').removeAttribute('href');$('check').setAttribute('aria-disabled','true');
+}
+function update(){
+ const x={},model=$('model').value;
+ for(const k of fields)$(k).removeAttribute('aria-invalid');
+ for(const k of fields){
+   const v=$(k).value;
+   if(!/^\d{1,7}$/.test(v))return fail(k,'Use whole numbers of at most seven digits. Enter zero for unused quantities.','请输入不超过七位的非负整数。没有的数量填 0。');
+   x[k]=Number(v);
+ }
+ if(x.calls===0||x.calls>1000000)return fail('calls','Total calls must be between 1 and 1,000,000.','总调用次数应在 1 到 1,000,000 之间。');
+ if(x.peakCalls>x.calls)return fail('peakCalls','Peak calls cannot exceed the total.','峰时调用次数不能高于总调用次数。');
+ if(x.cached>x.input)return fail('cached','Cached input cannot exceed total input.','缓存命中数不能大于总输入。');
+ if(x.output>384000)return fail('output','Billed output cannot exceed 384,000 tokens per call.','单次计费输出不能超过 384,000 个 Token。');
+ if(x.input+x.output===0||x.input+x.output>1000000)return fail('input','Total tokens per call must be between 1 and 1,000,000.','单次输入和输出合计应在 1 到 1,000,000 个 Token 之间。');
+ if(!models.includes(model))return fail('model','Choose an available model.','请选择已有型号。');
+ $('warning').hidden=true;$('compare').replaceChildren();
+ const list=models.map(m=>{
+  const a=calc(m,'offpeak',x),b=calc(m,'peak',x);
+  return {m,a,b,total:a*BigInt(x.calls-x.peakCalls)+b*BigInt(x.peakCalls)};
+ });
+ const max=list.reduce((r,v)=>v.total>r?v.total:r,0n);
+ const {a,b,total}=list.find(v=>v.m===model);
+ text($('sum'),money(total));text($('mobileAmount'),money(total));
+ const selected=new URL(signup);selected.searchParams.set('next','/dashboard/keys?model='+model);$('getapi').href=selected.toString();
+ text($('equiv'),String(x.calls)+l(' calls · ',' 次调用 · ')+String(x.peakCalls)+l(' at peak rates',' 次按峰时费率'));
+ for(const z of list){
+  const el=document.createElement('div');el.className=z.m===model?'chosen':'muted';el.dataset.modelId=z.m;
+  const head=document.createElement('div');head.className='priceHead';head.append(text(document.createElement('span'),z.m),text(document.createElement('b'),money(z.total)));
+  const band=document.createElement('div');band.className='band';const inner=document.createElement('i');inner.style.width=Number(z.total*10000n/max)/100+'%';
+  band.append(inner);el.append(head,band);$('compare').append(el);
+ }
+ text($('eq'),l('Cost per call · off-peak ','单次成本 · 非峰时 ')+money(a)+l(' / peak ',' / 峰时 ')+money(b));
+ const params=new URLSearchParams([['model',model],...fields.map(k=>[k,String(x[k])])]);
+ $('check').href=link+'#calc-'+params.toString();$('check').removeAttribute('aria-disabled');
+}
+function choice(n){
+ all('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.choice)===n)));
+ if(n>=0)fields.forEach((key,i)=>$(key).value=presets[n][i]);
+ update();
+}
+for(const e of all('[data-choice]'))e.addEventListener('click',()=>choice(Number(e.dataset.choice)));
+for(const k of fields)$(k).addEventListener('input',()=>choice(-1));
+$('model').addEventListener('change',update);
+$('reset').addEventListener('click',()=>{$('model').selectedIndex=0;choice(0);});
+$('language').addEventListener('click',()=>{
+ zh=!zh;document.documentElement.lang=zh?'zh-CN':'en';text($('language'),zh?'English':'简体中文');
+ for(const [e,en] of tags)text(e,l(en,e.dataset.zh));
+ document.title=l('What will my API workload cost? · Modelry','API 批量成本试算 · Modelry');
+ setRateTable();update();
+});
+setRateTable();choice(0);
+})();
+</script></body></html>
